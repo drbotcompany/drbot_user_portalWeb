@@ -54,3 +54,8 @@ Las redirecciones de las páginas privadas se gestionan desde `js/require-sessio
 - JavaScript con módulos ES.
 - Firebase Authentication y Cloud Firestore.
 - SDK de Firebase cargado desde `gstatic.com`.
+
+## Comandos para App Servidor
+
+py -m streamlit run .\app.py
+py -m uvicorn api:app --reload --port 8000
