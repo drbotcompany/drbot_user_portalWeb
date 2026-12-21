@@ -37,15 +37,7 @@
         <span>DRBOT · Toda tu salud a tu alcance</span>
     </footer>
     
-    <script>
-        const themeButton = document.querySelector('#theme-toggle');
-        document.querySelector('#auth-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            const message = document.querySelector('#auth-error');
-            message.textContent = 'Vista de demostración: el inicio de sesión no está conectado.';
-            message.hidden = false;
-        });
-    </script>
-    <script src="../js/theme.js"></script>
+    <script src="../js/login-mock.js" defer></script>
+    <script src="../js/theme.js" defer></script>
 </body>
 </html>
