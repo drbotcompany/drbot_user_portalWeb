@@ -8,13 +8,13 @@
 
     <link rel="stylesheet" href="../css/administrative.css">
 </head>
-<body class="administrative-page auth-checking">
+<body class="administrative-page">
     <header class="topbar">
         <a class="brand" href="../index.html" aria-label="DRBOT, mi carpeta de salud">
             <img src="../assets/images/drbot_logo_transparente.png" alt="DRBOT">
         </a>
         <nav class="header-actions" aria-label="Opciones de cuenta">
-            <button class="sign-out" id="sign-out" type="button">Cerrar sesión</button>
+            <a class="sign-in" href="login.html">Iniciar sesión</a>
             <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false">
                 <span class="theme-icon" aria-hidden="true"></span>
                 <span class="theme-label">Modo oscuro</span>
@@ -138,8 +138,7 @@
         <a href="../index.html">Volver a mi carpeta</a>
         <span>DRBOT · Toda tu salud a tu alcance</span>
     </footer>
-
     <script src="../js/theme.js"></script>
-    <script type="module" src="../js/require-session.js"></script>
+
 </body>
 </html>
