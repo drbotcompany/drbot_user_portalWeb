@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/preliminaryDiagnosis.css">
 </head>
+
 <body>
     <header class="topbar">
         <a class="brand" href="../index.html" aria-label="DRBOT, mi carpeta de salud">
@@ -16,7 +18,8 @@
         </a>
         <nav class="header-actions" aria-label="Opciones de cuenta">
             <a class="sign-in" href="login.html">Iniciar sesión</a>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro"
+                aria-pressed="false">
                 <span class="theme-icon" aria-hidden="true"></span>
                 <span class="theme-label">Modo oscuro</span>
             </button>
@@ -30,38 +33,58 @@
             <span aria-current="page">Predicción por síntomas</span>
         </nav>
 
-        <header class="page-intro">
-            <span class="eyebrow">HERRAMIENTA ORIENTATIVA</span>
-            <h1>Predicción orientativa por síntomas</h1>
-            <p>Selecciona los síntomas presentes para que el modelo estime una posible enfermedad.</p>
-        </header>
-
-        <aside class="diagnosis-notice" aria-label="Aviso importante">
-            <strong>Importante:</strong> esta predicción no es un diagnóstico médico ni sustituye la valoración de un profesional sanitario. Proyecto académico con datos sintéticos.
-        </aside>
-
-        <p id="schema-status" class="connection-status" role="status" aria-live="polite">Conectando con el servidor de predicción…</p>
-        <form id="diagnosis-form" class="diagnosis-form">
-            <fieldset class="diagnosis-fieldset">
-                <legend>Síntomas presentes</legend>
-                <div class="symptom-picker">
-                    <label class="symptom-search-label" for="symptom-search">Busca y selecciona uno o varios síntomas</label>
-                    <input id="symptom-search" class="symptom-search" type="search" placeholder="Buscar síntoma…" autocomplete="off">
-                    <p id="selected-count" class="selected-count">0 síntomas seleccionados</p>
-                    <div id="symptom-options" class="symptom-options" aria-label="Lista de síntomas"></div>
+        <div class="diagnosis-layout">
+            <section class="diagnosis-hero" aria-labelledby="diagnosis-title">
+                <div class="hero-art" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M24 39.5s-12.5-7.6-12.5-17c0-5.5 3.8-9 8.2-9 2.3 0 4.4 1.1 5.6 2.8 1.2-1.7 3.3-2.8 5.6-2.8 4.4 0 8.2 3.5 8.2 9 0 9.4-15.1 17-15.1 17Z" />
+                        <path d="M15 24h5l2.2-4.5 3.6 9 2.4-4.5H33" />
+                    </svg>
                 </div>
-            </fieldset>
 
-            <p id="diagnosis-status" class="connection-status" role="status" aria-live="polite">Selecciona los síntomas y solicita una predicción.</p>
-            <button id="diagnosis-submit" class="submit-button" type="submit" disabled>Predecir enfermedad</button>
-            <section id="diagnosis-result" class="diagnosis-result" aria-live="polite" hidden>
-                <h2>Enfermedad estimada</h2>
-                <p><strong id="predicted-disease">—</strong></p>
-                <p id="prediction-confidence" class="result-model"></p>
-                <p id="used-model" class="result-model"></p>
-                <ol id="alternative-predictions" class="alternative-predictions"></ol>
+                <header class="page-intro">
+                    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Esto es una HERRAMIENTA
+                        ORIENTATIVA</span>
+                    <h1 id="diagnosis-title">Predicción orientativa por síntomas</h1>
+                    <p class="page-intro-description"><strong>¿Qué es lo que hace?</strong> ― Selecciona los síntomas
+                        presentes para que el modelo estime una posible enfermedad.</p>
+                </header>
+
+                <aside class="diagnosis-notice" aria-label="Aviso importante">
+                    <span><strong>Importante:</strong> esta predicción no es un diagnóstico médico ni sustituye la
+                        valoración de un profesional sanitario. Proyecto académico con datos sintéticos.</span>
+                </aside>
             </section>
-        </form>
+
+            <form id="diagnosis-form" class="diagnosis-form">
+                <p id="schema-status" class="connection-status schema-status" role="status" aria-live="polite">
+                    Conectando con el servidor de predicción…</p>
+
+                <fieldset class="diagnosis-fieldset">
+                    <legend>Síntomas presentes</legend>
+                    <div class="symptom-picker">
+                        <label class="symptom-search-label" for="symptom-search">Busca y selecciona uno o varios
+                            síntomas</label>
+                        <input id="symptom-search" class="symptom-search" type="search" placeholder="Buscar síntoma…"
+                            autocomplete="off">
+                        <p id="selected-count" class="selected-count">0 síntomas seleccionados</p>
+                        <div id="symptom-options" class="symptom-options" aria-label="Lista de síntomas"></div>
+                    </div>
+                </fieldset>
+
+                <p id="diagnosis-status" class="connection-status" role="status" aria-live="polite">Selecciona los
+                    síntomas y solicita una predicción.</p>
+                <button id="diagnosis-submit" class="submit-button" type="submit" disabled>Predecir enfermedad</button>
+                <section id="diagnosis-result" class="diagnosis-result" aria-live="polite" hidden>
+                    <h2>Enfermedad estimada</h2>
+                    <p><strong id="predicted-disease">—</strong></p>
+                    <p id="prediction-confidence" class="result-model"></p>
+                    <p id="used-model" class="result-model"></p>
+                    <ol id="alternative-predictions" class="alternative-predictions"></ol>
+                </section>
+            </form>
+        </div>
     </main>
 
     <footer>
@@ -72,4 +95,5 @@
     <script src="../js/theme.js"></script>
     <script type="module" src="../js/preliminaryDiagnosis.js"></script>
 </body>
+
 </html>
