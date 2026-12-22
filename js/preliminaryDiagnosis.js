@@ -46,18 +46,18 @@ async function loadSchema() {
     if (!Array.isArray(schema.symptoms) || schema.symptoms.length === 0) {
       throw new Error("La API no ha devuelto la lista de síntomas.");
     }
-    if (!Array.isArray(schema.models) || !schema.models.includes("Random Forest")) {
-      throw new Error("El Random Forest todavía no está entrenado. Ejecuta el entrenamiento desde app.py.");
+    if (!Array.isArray(schema.models) || !schema.models.includes("SVM")) {
+      throw new Error("El SVM todavía no está entrenado. Ejecuta el entrenamiento desde ModeloPredictivo_Proyecto.ipynb.");
     }
 
     symptomOptions.replaceChildren();
     schema.symptoms.forEach(addSymptom);
     submitButton.disabled = false;
     schemaStatus.textContent =
-      `Lista cargada: ${schema.symptoms.length} síntomas. El modelo activo es Random Forest.`;
+      `Lista cargada: ${schema.symptoms.length} síntomas. El modelo activo es SVM.`;
   } catch (error) {
     schemaStatus.textContent =
-      `No se pudieron cargar los síntomas: ${error.message}. Arranca la API y entrena el modelo desde app.py.`;
+      `No se pudieron cargar los síntomas: ${error.message}. Arranca la API y entrena el modelo desde ModeloPredictivo_Proyecto.ipynb.`;
   }
 }
 
@@ -81,7 +81,7 @@ form?.addEventListener("submit", async (event) => {
     const response = await fetch(`${API_BASE}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ symptoms, model: "Random Forest" }),
+      body: JSON.stringify({ symptoms, model: "SVM" }),
     });
     const data = await response.json();
     if (!response.ok) {
