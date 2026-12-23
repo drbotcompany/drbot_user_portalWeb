@@ -12,29 +12,37 @@ El portal es un prototipo académico. Algunas pantallas muestran la estructura p
 El equipo responsable debe proporcionar la dirección del portal. En una instalación local, se sirve desde un servidor web; no se recomienda abrir los archivos HTML directamente desde el explorador de archivos. 
 
 Al entrar, aparece la página Mi carpeta de salud, desde donde se puede abrir cada sección disponible.
+
 ![Captura del portal DRBOT, 17:16:23](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20171623.png)
  
 ## 4. Navegación
 
 La portada presenta accesos a distintas áreas:
-- Mis datos administrativos: pantalla de ejemplo con apartados de datos personales, contacto y cobertura. 
+- Mis datos administrativos: pantalla de ejemplo con apartados de datos personales, contacto y cobertura.
+
 ![Captura del portal DRBOT, 17:36:58](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20173658.png)
 
 - Datos de mi salud: acceso todavía no implementado.
 
 - Mi información clínica: pantalla de ejemplo con apartados de recetas, informes y enfermedades.
+
 ![Captura del portal DRBOT, 17:38:23](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20173823.png)
 
 - Mis citas: acceso todavía no implementado.
 - El logotipo y el enlace de retorno permiten volver a la portada desde las páginas interiores.
+
 ![Captura del portal DRBOT, 17:39:34](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20173934.png)
 
 - Ayuda: muestra respuestas a preguntas frecuentes y un enlace de contacto con soporte.
+
 ![Captura del portal DRBOT, 17:41:58](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174158.png)
+
 ![Captura del portal DRBOT, 17:41:37](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174137.png)
 
 - Cambiar el tema: El botón Modo oscuro, en la parte superior de las páginas, alterna entre el tema claro y el oscuro.
+
 ![Captura del portal DRBOT, 17:43:32](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174332.png)
+
 ![Captura del portal DRBOT, 17:44:04](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174404.png)
 
 - DRBOT (Diagnóstico preliminar): herramienta orientativa para seleccionar síntomas y solicitar una predicción.
@@ -59,12 +67,15 @@ Aviso: esta herramienta ofrece una predicción orientativa y no proporciona un d
 
 ## 8. Problemas frecuentes sobre la sección de diagnóstico preliminar
 No se carga la lista de síntomas: Puede que el servicio de predicción no esté iniciado, no sea accesible o no tenga un modelo disponible. Espera un momento y vuelve a cargar la página. Si el problema continúa, contacta con el equipo responsable del portal.
+
 ![Captura del portal DRBOT, 17:47:26](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174726.png)
 
 El botón de predicción no se activa: La lista debe haberse cargado correctamente. Comprueba el mensaje que aparece sobre el formulario. Si no se cargaron los síntomas, el servicio necesita atención del equipo responsable.
+
 ![Captura del portal DRBOT, 17:48:28](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20174828.png)
 
 No se obtiene un resultado: Comprueba que has seleccionado al menos un síntoma y vuelve a intentarlo. Si aparece un error de conexión, informa al equipo responsable e incluye el texto del mensaje, pero no envíes información médica personal.
+
 ![Captura del portal DRBOT, 17:50:58](../img-manual-usuario/Captura%20de%20pantalla%202026-12-23%20175058.png)
 
 ## 9. Realizar una predicción
