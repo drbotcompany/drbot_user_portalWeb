@@ -1,6 +1,6 @@
 @import url("./common.css");
 
-/* Portada */
+/* Sección de portada */
 .home-page
 {
     display: block;
@@ -15,6 +15,7 @@
 
 }
 
+/* Sección de header común */
 .home-page .topbar
 {
     display: block;
@@ -36,6 +37,7 @@
     align-items: center;
 }
 
+/* Sección de logotipo */
 .home-page .brand
 {
     margin: 0;
@@ -93,6 +95,7 @@
     line-height: 1;
 }
 
+/* Sección de contenido principal */
 .home-page .page-shell
 {
     width: min(100% - 48px, 960px);
@@ -142,6 +145,7 @@
     font-size: 12px;
 }
 
+/* Sección de acciones de cuenta */
 .home-page .page-actions
 {
     display: flex;
@@ -191,6 +195,7 @@
     text-underline-offset: 3px;
 }
 
+/* Sección de tarjetas de navegación */
 .home-page .health-grid
 {
     display: grid;
@@ -324,6 +329,7 @@
     letter-spacing: -.02em;
 }
 
+/* Sección de footer */
 .home-page .page-footer
 {
     width: min(100% - 48px, 960px);
@@ -370,6 +376,7 @@
     --tint: #bb97a9da;
 }
 
+/* Sección de ajustes para pantallas pequeñas */
 @media (max-width: 620px)
 {
     .home-page .topbar

@@ -1,6 +1,6 @@
 @import url("./common.css");
 
-/* Ayuda */
+/* Sección de navegación e introducción */
 .breadcrumbs
 {
     display: flex;
@@ -41,6 +41,7 @@
     font-size: 14px;
 }
 
+/* Sección de preguntas frecuentes */
 .help-content
 {
     display: grid;
@@ -117,6 +118,7 @@
     outline-offset: -3px;
 }
 
+/* Sección de contacto con soporte */
 .contact-card
 {
     display: grid;
@@ -197,6 +199,7 @@
     text-decoration: none;
 }
 
+/* Sección de ajustes para pantallas pequeñas */
 @media (max-width: 700px)
 {
     .breadcrumbs

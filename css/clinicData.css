@@ -1,5 +1,6 @@
 @import url("./common.css");
 
+/* Sección de estructura y navegación */
 .clinic-data-page
 {
     min-height: 100vh;
@@ -40,6 +41,7 @@
     margin-bottom: 26px;
 }
 
+/* Sección de pestañas clínicas */
 .clinical-tabs
 {
     position: relative;
@@ -110,6 +112,7 @@
     display: block;
 }
 
+/* Sección de paneles y registros clínicos */
 .clinic-data-page .page-intro h1
 {
     margin: 7px 0 5px;
@@ -242,6 +245,7 @@
     text-align: center;
 }
 
+/* Sección de ajustes para pantallas pequeñas */
 @media (max-width: 620px)
 {
     .clinic-data-page .content

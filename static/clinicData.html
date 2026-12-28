@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/clinicData.css">
 </head>
 <body class="clinic-data-page">
+    <!-- Cabecera común con el logotipo y las opciones de cuenta. -->
     <header class="topbar">
         <a class="brand" href="../index.html" aria-label="DRBOT, mi carpeta de salud">
             <img src="../assets/images/drbot_logo_transparente.png" alt="DRBOT">
@@ -22,18 +23,21 @@
     </header>
 
     <main class="content">
+        <!-- Ruta para volver a la página principal del portal. -->
         <nav class="breadcrumbs" aria-label="Ruta de navegación">
             <a href="../index.html">Mi carpeta de salud</a>
             <span aria-hidden="true">›</span>
             <span aria-current="page">Mi información clínica</span>
         </nav>
 
+        <!-- Presentación de la sección de información clínica. -->
         <header class="page-intro">
             <span class="eyebrow">MI HISTORIAL</span>
             <h1>Mi información clínica</h1>
             <p>Consulta tus recetas, informes médicos y enfermedades registradas.</p>
         </header>
 
+        <!-- Pestañas y paneles con recetas, informes y diagnósticos. -->
         <div class="clinical-tabs">
             <input class="tab-selector" type="radio" name="clinical-tab" id="tab-prescriptions" checked>
             <input class="tab-selector" type="radio" name="clinical-tab" id="tab-reports">
@@ -46,6 +50,7 @@
             </nav>
 
             <div class="clinical-panels">
+            <!-- Lista de recetas y tratamientos registrados. -->
             <section class="clinical-section prescriptions-section" aria-labelledby="prescriptions-title">
             <header class="section-heading">
                 <div>
@@ -67,6 +72,7 @@
             <p class="empty-state" hidden>No hay recetas registradas.</p>
             </section>
 
+        <!-- Lista de informes médicos registrados. -->
         <section class="clinical-section reports-section" aria-labelledby="reports-title">
             <header class="section-heading">
                 <div>
@@ -89,6 +95,7 @@
             <p class="empty-state" hidden>No hay informes médicos registrados.</p>
             </section>
 
+        <!-- Lista de enfermedades y diagnósticos registrados. -->
         <section class="clinical-section conditions-section" aria-labelledby="conditions-title">
             <header class="section-heading">
                 <div>
@@ -113,6 +120,7 @@
         </div>
     </main>
 
+    <!-- Pie de página con el enlace de regreso a la carpeta de salud. -->
     <footer>
         <a href="../index.html">Volver a mi carpeta de salud</a>
         <span>DRBOT · Toda tu salud a tu alcance</span>

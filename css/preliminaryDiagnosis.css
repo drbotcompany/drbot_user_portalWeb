@@ -1,5 +1,6 @@
 /* Predicción por síntomas · estilo Apple, simple */
 
+/* Sección de variables y área principal de predicción */
 .diagnosis-content {
   --pd-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Satoshi, sans-serif;
   --pd-glass: rgb(255 255 255 / 78%);
@@ -238,6 +239,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 
+/* Sección de selección y búsqueda de síntomas */
 .diagnosis-fieldset {
   display: block;
   min-width: 0;
@@ -383,6 +385,7 @@
   accent-color: var(--brand);
 }
 
+/* Sección de estado y botón de predicción */
 .connection-status {
   margin: 16px 2px 14px;
   color: var(--muted);
@@ -580,6 +583,7 @@
   }
 }
 
+/* Sección de adaptación a pantallas medianas */
 @media (max-width: 920px) {
   .diagnosis-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -601,6 +605,7 @@
   }
 }
 
+/* Sección de adaptación a pantallas pequeñas */
 @media (max-width: 620px) {
   .diagnosis-content {
     width: calc(100% - 32px);
@@ -680,6 +685,7 @@
   }
 }
 
+/* Sección de accesibilidad para movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .eyebrow-dot {
     animation: none;

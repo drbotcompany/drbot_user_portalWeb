@@ -8,10 +8,12 @@
     <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body class="auth-page">
+    <!-- Cabecera con el logotipo y el control del tema visual. -->
     <header class="topbar">
         <a class="brand" href="../index.html" aria-label="DRBOT, mi carpeta de salud"><img src="../assets/images/drbot_logo_transparente.png" alt="DRBOT"></a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo oscuro</span></button>
     </header>
+    <!-- Formulario para iniciar sesión en el portal. -->
     <main class="content auth-content">
         <section class="auth-card">
             <span class="auth-mark" aria-hidden="true">+</span>
@@ -26,17 +28,20 @@
                 <button id="submit-button" type="submit">Iniciar sesión</button>
                 <p class="auth-error" id="auth-error" role="alert" hidden></p>
             </form>
+            <!-- Indica que el registro de cuentas se realiza desde la aplicación móvil. -->
             <aside class="mobile-registration-note">
                 <strong>¿Aún no tienes cuenta?</strong>
                 <p>Créala desde la aplicación móvil DRBOT. Esta web es un portal informativo para consultar tus datos de salud.</p>
             </aside>
         </section>
     </main>
+    <!-- Pie de página con el enlace de regreso a la carpeta de salud. -->
     <footer>
         <a href="../index.html">Volver a mi carpeta</a>
         <span>DRBOT · Toda tu salud a tu alcance</span>
     </footer>
     
+    <!-- Carga la lógica de acceso de prueba y el control del tema. -->
     <script src="../js/login-mock.js" defer></script>
     <script src="../js/theme.js" defer></script>
 </body>

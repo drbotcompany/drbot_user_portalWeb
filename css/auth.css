@@ -1,6 +1,6 @@
 @import url("./common.css");
 
-/* Acceso y registro */
+/* Sección del contenedor de acceso */
 .auth-content
 {
     display: grid;
@@ -44,6 +44,7 @@
     font-size: 13px;
 }
 
+/* Sección del formulario de inicio de sesión */
 .auth-form
 {
     display: grid;
@@ -107,6 +108,7 @@
     transform: none;
 }
 
+/* Sección de mensajes de error */
 .auth-error
 {
     margin: 5px 0 0;
@@ -125,6 +127,7 @@
     color: #ffb9ae;
 }
 
+/* Sección de aviso sobre el registro desde la aplicación móvil */
 .mobile-registration-note
 {
     margin-top: 18px;
@@ -148,6 +151,7 @@
     line-height: 1.55;
 }
 
+/* Sección de ajustes para pantallas pequeñas */
 @media (max-width: 520px)
 {
     .auth-content
