@@ -1,5 +1,7 @@
 ﻿// URL de la API a la que vamos a hacer conexión para hacer predicciones
 const API_BASE = "http://localhost:8000";
+const TRANSLATIONS_URL = "../docs/traducciones-sintomas-es.json";
+let symptomTranslations = {};
 
 // Variables con los elementos que vamos a actualizar
 const schemaStatus = document.querySelector("#schema-status");
@@ -23,9 +25,10 @@ function updateSelectedCount() {
 
 // Crea una opción de síntoma y la añade a la lista de selección.
 function addSymptom(symptom) {
+  const translatedLabel = symptomTranslations[symptom.name]?.trim() || symptom.label;
   const label = document.createElement("label");
   label.className = "symptom-option";
-  label.dataset.search = `${symptom.label} ${symptom.name}`.toLocaleLowerCase();
+  label.dataset.search = `${translatedLabel} ${symptom.label} ${symptom.name}`.toLocaleLowerCase();
 
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
@@ -34,15 +37,31 @@ function addSymptom(symptom) {
   checkbox.addEventListener("change", updateSelectedCount);
 
   const text = document.createElement("span");
-  text.textContent = symptom.label;
+  text.textContent = translatedLabel;
 
   label.append(checkbox, text);
   symptomOptions.append(label);
 }
 
+// Carga las etiquetas en español; si el archivo no está disponible,
+// la interfaz conserva las etiquetas que proporciona la API.
+async function loadTranslations() {
+  try {
+    const response = await fetch(TRANSLATIONS_URL);
+    if (!response.ok) return;
+    const translations = await response.json();
+    if (translations && typeof translations === "object" && !Array.isArray(translations)) {
+      symptomTranslations = translations;
+    }
+  } catch {
+    symptomTranslations = {};
+  }
+}
+
 // Carga desde la API los síntomas y comprueba que el modelo esté disponible.
 async function loadSchema() {
   try {
+    await loadTranslations();
     const response = await fetch(`${API_BASE}/schema`);
     const schema = await response.json();
     // Comprobar que la API responde
@@ -144,4 +163,5 @@ form?.addEventListener("submit", async (event) => {
 
 // Carga la lista de síntomas al iniciar la página.
 loadSchema();
+
 

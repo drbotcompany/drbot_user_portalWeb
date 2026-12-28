@@ -46,6 +46,11 @@ La API carga el artefacto `drbot_server/drbot_modelo_SVM.joblib`. Este archivo d
 
 La confianza es una puntuación calculada por el modelo para sus clases. No demuestra que una persona tenga una enfermedad ni debe interpretarse como una probabilidad clínica. El modelo y los datos son de uso académico y pueden ser incompletos o imprecisos.
 
+## Esquema extraído del modelo
+
+He extraído del artefacto `drbot_server/drbot_modelo_SVM.joblib` las **377 variables de entrada** y comprobado que contiene **484 enfermedades/clases**. El archivo [`docs/traducciones-sintomas-es.json`](docs/traducciones-sintomas-es.json) contiene únicamente los nombres internos de los síntomas como claves y un valor vacío para completar con su traducción española. La interfaz muestra la traducción si está rellenada; el valor inglés original sigue siendo el que se envía a la API.
+
+Al inspeccionar el artefacto, scikit-learn indicó que fue serializado con la versión `1.6.1`, mientras que `requirements.txt` fija `1.9.1`. El modelo se pudo leer y extraer con el entorno actual, pero esa diferencia puede afectar su compatibilidad o los resultados al ejecutar inferencias. Para reproducibilidad, conviene validar el modelo con su versión de entrenamiento o volver a serializarlo con las versiones que el proyecto decida fijar.
 ## Requisitos
 
 ### Requisitos generales
@@ -79,7 +84,7 @@ La confianza es una puntuación calculada por el modelo para sus clases. No demu
 | `scipy` | `1.18.1` | Dependencia científica de scikit-learn. |
 | `threadpoolctl` | `3.8.0` | Control de bibliotecas de cálculo en paralelo. |
 
-Estas versiones deben instalarse juntas desde el archivo de requisitos para mantener compatibilidad con el artefacto `.joblib`. La API se configura para escuchar localmente en el puerto `8000`; CORS permite solicitudes `GET` y `POST` desde los dos orígenes de desarrollo indicados arriba.
+Instala las dependencias desde el archivo de requisitos. La API se configura para escuchar localmente en el puerto `8000`; CORS permite solicitudes `GET` y `POST` desde los dos orígenes de desarrollo indicados arriba.
 ## Puesta en marcha local
 
 Abre una terminal en la raíz del repositorio (la carpeta que contiene `drbot_server` y `drbot_user_portalWeb`). Crea el entorno e instala las dependencias una sola vez:
@@ -293,6 +298,8 @@ Según el sistema tengo un desorden alimenticio con un 60,6% de posibilidad, lue
 ## 10. Privacidad y uso responsable
 Esta versión del portal es un prototipo académico. No introduzcas datos personales, credenciales reales ni información clínica identificable. Las predicciones se generan con un modelo y datos sintéticos, y pueden ser incorrectas o incompletas.
 Si tienes síntomas o dudas sobre tu salud, consulta con un profesional sanitario.
+
+
 
 
 
