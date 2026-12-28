@@ -1,7 +1,7 @@
 ﻿// URL de la API a la que vamos a hacer conexión para hacer predicciones
 const API_BASE = "http://localhost:8000";
-const TRANSLATIONS_URL = "../docs/traducciones_sintomas_es.json";
-const DISEASE_TRANSLATIONS_URL = "../docs/traducciones_enfermedades_es.json";
+const TRANSLATIONS_URL = "../docs/traducciones/traducciones_sintomas_es.json";
+const DISEASE_TRANSLATIONS_URL = "../docs/traducciones/traducciones_enfermedades_es.json";
 let symptomTranslations = {};
 let diseaseTranslations = {};
 
