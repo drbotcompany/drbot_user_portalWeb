@@ -209,7 +209,8 @@
 
 .contact-card a:hover
 {
-    filter: brightness(1.06);
+    filter: brightness(1.04);
+    color: #fff; /* mantiene el blanco sobre el fondo verde */
 }
 .account-prompt a:hover
 {
