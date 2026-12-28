@@ -3,7 +3,7 @@
 /* Sección del fondo de la página */
 body
 {
-    background: radial-gradient(ellipse at 88% -2%, var(--glow), transparent 27rem), var(--canvas);
+    background: var(--canvas);
 }
 
 /* Sección de navegación */
@@ -12,27 +12,27 @@ body
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 24px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .administrative-page .breadcrumbs a
 {
     color: var(--brand);
+    font-weight: 500;
     text-decoration: none;
 }
 
 .administrative-page .breadcrumbs a:hover
 {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    opacity: 0.72;
 }
 
 .administrative-page .breadcrumbs > span:nth-child(2)
 {
-    color: var(--muted);
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
 }
 
 /* Sección de estructura y contenido principal */
@@ -47,28 +47,32 @@ body
 {
     width: min(100% - 48px, 940px);
     margin: 0 auto;
-    padding: clamp(2rem, 6vw, 4rem) 0;
+    padding: 32px 0 8px;
     flex: 1;
 }
 
 /* Sección de título e introducción */
 .administrative-page .page-intro
 {
-    margin-bottom: 2rem;
+    margin-bottom: 28px;
 }
 
 .administrative-page h1
 {
-    margin: 0.5rem 0;
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    margin: 8px 0 6px;
+    font-size: clamp(30px, 4.2vw, 40px);
     line-height: 1.1;
+    letter-spacing: -0.035em;
 }
 
 .administrative-page .page-intro p,
 .administrative-page .profile-panel header p
 {
+    max-width: 58ch;
+    margin: 0;
     color: var(--muted);
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
 }
 
 /* Sección de paneles con datos del perfil */
@@ -76,56 +80,66 @@ body
 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 16px;
 }
 
 .administrative-page .profile-panel
 {
     min-width: 0;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    border: 1px solid var(--line);
-    border-radius: 1.25rem;
-    background-color: var(--surface);
-    box-shadow: 0 0.5rem 1.5rem var(--shadow);
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(248,249,249,0.94), rgba(241,243,243,0.92));
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 28px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
 }
 
 .administrative-page .profile-panel h2
 {
     margin: 0;
-    font-size: 1.2rem;
+    color: var(--heading);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .administrative-page .profile-panel header p
 {
-    margin: 0.35rem 0 0;
-    font-size: 0.9rem;
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
 }
 
 .administrative-page .profile-field
 {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--line);
+    gap: 6px;
+    padding: 16px 0;
+    border-top: 1px solid var(--ui-border);
 }
 
 .administrative-page .profile-field span
 {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
 }
 
 .administrative-page .profile-field strong
 {
     overflow-wrap: anywhere;
-    font-size: 1rem;
+    color: var(--heading);
+    font-size: 16px;
     font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .administrative-page .coverage-panel:not(.has-coverage)
 {
-    opacity: 0.72;
+    opacity: 0.8;
 }
 
 .administrative-page .reference-panel
@@ -136,13 +150,49 @@ body
 /* Sección de ajustes para pantallas pequeñas */
 @media (max-width: 640px)
 {
+    .administrative-page .content
+    {
+        width: calc(100% - 32px);
+        padding-top: 24px;
+    }
+
     .administrative-page .profile-panels
     {
         grid-template-columns: 1fr;
+    }
+
+    .administrative-page .profile-panel
+    {
+        padding: 20px;
+        border-radius: 20px;
     }
 
     .administrative-page .reference-panel
     {
         grid-column: auto;
     }
+}
+
+
+:root[data-theme="dark"] .administrative-page .profile-panel
+{
+    border-color: rgba(255,255,255,0.1);
+    background: linear-gradient(180deg, rgba(56,60,60,0.68), rgba(34,38,40,0.82));
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 16px 36px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* Fuentes: títulos Candal, cuerpo Armata */
+.administrative-page h1,
+.administrative-page .page-intro h2,
+.administrative-page .profile-panel h2,
+.administrative-page .profile-field strong
+{
+    font-family: var(--font-title);
+}
+
+.administrative-page .page-intro p,
+.administrative-page .profile-panel header p,
+.administrative-page .profile-field span
+{
+    font-family: var(--font-body);
 }
