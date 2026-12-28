@@ -185,7 +185,7 @@ El botón de inicio de sesión solo presenta una respuesta de demostración. Las
     ├── css/
     ├── js/
     ├── assets/
-    └── docs/img-manual-usuario/
+    └── docs/
 ```
 
 ## Manual de desarrollador
@@ -345,13 +345,3 @@ Según el sistema tengo un desorden alimenticio con un 60,6% de posibilidad, lue
 ## 10. Privacidad y uso responsable
 Esta versión del portal es un prototipo académico. No introduzcas datos personales, credenciales reales ni información clínica identificable. Las predicciones se generan con un modelo y datos sintéticos, y pueden ser incorrectas o incompletas.
 Si tienes síntomas o dudas sobre tu salud, consulta con un profesional sanitario.
-
-
-
-
-
-
-
-
-
-
