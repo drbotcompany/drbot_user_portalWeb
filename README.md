@@ -48,12 +48,38 @@ La confianza es una puntuación calculada por el modelo para sus clases. No demu
 
 ## Requisitos
 
-- Windows, macOS o Linux.
-- Python compatible con las versiones fijadas en `drbot_server/requirements.txt`.
-- Un navegador actualizado.
-- El archivo `drbot_server/drbot_modelo_SVM.joblib` presente en el repositorio.
-- Para la interfaz completa, servir el portal desde el origen local `http://localhost:5500` o `http://127.0.0.1:5500`. La API permite esos orígenes mediante CORS.
+### Requisitos generales
 
+- Un sistema operativo de escritorio (Windows, macOS o Linux).
+- Un navegador actualizado (Chrome, Firefox, Edge o Safari).
+- Acceso a Internet para instalar las dependencias de Python. El portal estático no necesita Internet para funcionar, salvo que se añadan recursos externos.
+- Para usar la predicción, el portal y la API deben estar ejecutándose al mismo tiempo y el navegador debe poder acceder a ambos puertos: `5500` (portal) y `8000` (API).
+
+### Portal web (`drbot_user_portalWeb`)
+
+- HTML, CSS y JavaScript estáticos; no requiere Node.js, npm ni un paso de compilación.
+- Un servidor web estático para servir los archivos. En el arranque local de esta guía se usa el servidor incluido con Python en `http://localhost:5500`.
+- La página de predicción está configurada para llamar a `http://localhost:8000`. Si se modifica esa dirección, hay que cambiar `API_BASE` en `js/preliminaryDiagnosis.js`.
+- El origen del portal debe coincidir con uno de los orígenes permitidos por CORS en la API: `http://localhost:5500` o `http://127.0.0.1:5500`.
+
+### API (`drbot_server`)
+
+- Python y `pip`, con versiones compatibles con las dependencias fijadas en `drbot_server/requirements.txt`.
+- El artefacto `drbot_server/drbot_modelo_SVM.joblib`. La API no entrena el modelo al arrancar: carga este archivo para obtener el esquema y hacer predicciones.
+- Las siguientes dependencias (las versiones están fijadas en `requirements.txt`):
+
+| Paquete | Versión | Uso |
+| --- | --- | --- |
+| `fastapi` | `0.163.1` | Define los endpoints HTTP de la API. |
+| `uvicorn` | `0.54.0` | Ejecuta el servidor ASGI. |
+| `joblib` | `1.6.0` | Carga el artefacto del modelo. |
+| `pandas` | `3.1.1` | Construye la entrada tabular para el modelo. |
+| `scikit-learn` | `1.9.1` | Pipeline y predicción SVM. |
+| `numpy` | `2.5.5` | Operaciones numéricas usadas por el modelo y sus librerías. |
+| `scipy` | `1.18.1` | Dependencia científica de scikit-learn. |
+| `threadpoolctl` | `3.8.0` | Control de bibliotecas de cálculo en paralelo. |
+
+Estas versiones deben instalarse juntas desde el archivo de requisitos para mantener compatibilidad con el artefacto `.joblib`. La API se configura para escuchar localmente en el puerto `8000`; CORS permite solicitudes `GET` y `POST` desde los dos orígenes de desarrollo indicados arriba.
 ## Puesta en marcha local
 
 Abre una terminal en la raíz del repositorio (la carpeta que contiene `drbot_server` y `drbot_user_portalWeb`). Crea el entorno e instala las dependencias una sola vez:
@@ -267,6 +293,7 @@ Según el sistema tengo un desorden alimenticio con un 60,6% de posibilidad, lue
 ## 10. Privacidad y uso responsable
 Esta versión del portal es un prototipo académico. No introduzcas datos personales, credenciales reales ni información clínica identificable. Las predicciones se generan con un modelo y datos sintéticos, y pueden ser incorrectas o incompletas.
 Si tienes síntomas o dudas sobre tu salud, consulta con un profesional sanitario.
+
 
 
 
