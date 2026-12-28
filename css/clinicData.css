@@ -18,27 +18,36 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 24px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .clinic-data-page .breadcrumbs a
 {
     color: var(--brand);
+    font-weight: 500;
     text-decoration: none;
 }
 
 .clinic-data-page .breadcrumbs a:hover
 {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    opacity: 0.72;
 }
 
 .clinic-data-page .page-intro
 {
-    margin-bottom: 26px;
+    margin-bottom: 28px;
+}
+
+.clinic-data-page .page-intro p
+{
+    max-width: 58ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
 }
 
 /* Sección de pestañas clínicas */
@@ -60,43 +69,55 @@
 .clinical-tab-bar
 {
     display: flex;
+    gap: 6px;
     overflow-x: auto;
-    border-bottom: 1px solid var(--line);
+    padding: 5px;
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ececed, #e4e4e6);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+:root[data-theme="dark"] .clinical-tab-bar
+{
+    background: #161718;
+    border-color: #3a3f3e;
 }
 
 .clinical-tab-bar label
 {
     flex: 1 0 auto;
-    padding: 14px 20px;
-    border-bottom: 3px solid transparent;
+    padding: 11px 18px;
+    border-radius: 12px;
     color: var(--muted);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
     cursor: pointer;
-    transition: color .18s ease, border-color .18s ease, background .18s ease;
+    transition: color .18s ease, background .18s ease, box-shadow .18s ease;
 }
 
 .clinical-tab-bar label:hover
 {
-    color: var(--brand);
-    background: var(--glow);
+    color: var(--heading);
+    background: color-mix(in srgb, var(--canvas) 70%, transparent);
 }
 
 #tab-prescriptions:checked ~ .clinical-tab-bar label[for="tab-prescriptions"],
 #tab-reports:checked ~ .clinical-tab-bar label[for="tab-reports"],
 #tab-conditions:checked ~ .clinical-tab-bar label[for="tab-conditions"]
 {
-    border-bottom-color: var(--brand);
-    color: var(--brand);
+    color: var(--heading);
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
 }
 
 #tab-prescriptions:focus-visible ~ .clinical-tab-bar label[for="tab-prescriptions"],
 #tab-reports:focus-visible ~ .clinical-tab-bar label[for="tab-reports"],
 #tab-conditions:focus-visible ~ .clinical-tab-bar label[for="tab-conditions"]
 {
-    outline: 3px solid #4ca997;
-    outline-offset: -3px;
+    outline: 3px solid color-mix(in srgb, var(--brand) 30%, transparent);
+    outline-offset: 2px;
 }
 
 .clinical-panels .clinical-section
@@ -115,7 +136,7 @@
 /* Sección de paneles y registros clínicos */
 .clinic-data-page .page-intro h1
 {
-    margin: 7px 0 5px;
+    margin: 8px 0 6px;
 }
 
 .clinic-data-page .page-intro p,
@@ -128,28 +149,35 @@
 .clinical-section
 {
     margin-bottom: 22px;
-    padding: clamp(18px, 3vw, 26px);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: 0 5px 18px var(--shadow);
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(248,249,249,0.94), rgba(241,243,243,0.92));
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 28px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
 }
 
 .section-heading
 {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ui-border);
 }
 
 .section-heading h2
 {
     margin: 0 0 4px;
     color: var(--heading);
-    font-size: 19px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 .section-heading p
 {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.55;
 }
 
 .clinical-list
@@ -163,24 +191,33 @@
 
 .clinical-record
 {
-    padding: 17px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background-color: var(--canvas);
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(246,247,247,0.94), rgba(238,240,240,0.92));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+:root[data-theme="dark"] .clinical-record
+{
+    border-color: #3a3f3e;
+    background: #1a1c1d;
 }
 
 .clinical-record h3
 {
-    margin: 0 0 12px;
-    color: var(--card-heading);
-    font-size: 15px;
+    margin: 0 0 14px;
+    color: var(--heading);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .clinical-record dl
 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 20px;
+    gap: 14px 20px;
     margin: 0;
 }
 
@@ -191,17 +228,18 @@
 
 .clinical-record dt
 {
-    margin-top: 3px;
-    color:var(--muted);
+    margin-bottom: 4px;
+    color: var(--muted);
     font-size: 12px;
+    font-weight: 500;
 }
 
 .clinical-record dd
 {
     margin: 0;
     overflow-wrap: anywhere;
-    color: var(--ink);
-    font-size: 14px;
+    color: var(--heading);
+    font-size: 15px;
     font-weight: 600;
 }
 
@@ -210,12 +248,13 @@
     margin: 14px 0 0;
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .record-status
 {
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    border-top: 1px solid var(--ui-border);
 }
 
 .report-link
@@ -224,7 +263,7 @@
     margin-top: 14px;
     color: var(--brand);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -237,11 +276,11 @@
 .empty-state
 {
     margin: 0;
-    padding: 16px;
-    border: 1px dashed var(--line);
-    border-radius: 10px;
+    padding: 18px;
+    border: 1px dashed color-mix(in srgb, var(--line) 90%, transparent);
+    border-radius: 14px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
     text-align: center;
 }
 
@@ -251,12 +290,12 @@
     .clinic-data-page .content
     {
         width: calc(100% - 32px);
-        margin-top: 23px;
+        margin-top: 24px;
     }
 
     .clinic-data-page .breadcrumbs
     {
-        margin-bottom: 17px;
+        margin-bottom: 18px;
     }
 
     .clinical-record dl
@@ -266,12 +305,78 @@
 
     .clinical-section
     {
-        padding: 17px;
+        padding: 20px;
+        border-radius: 20px;
     }
 
     .clinical-tab-bar label
     {
-        padding: 12px 14px;
-        font-size: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
     }
+}
+
+
+:root[data-theme="dark"] .clinical-section
+{
+    border-color: rgba(255,255,255,0.1);
+    background: linear-gradient(180deg, rgba(56,60,60,0.68), rgba(34,38,40,0.82));
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35), 0 16px 36px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+:root[data-theme="dark"] .clinical-tab-bar
+{
+    background: linear-gradient(180deg, #2a2c2d, #1a1c1d);
+    border-color: rgba(255,255,255,0.1);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+:root[data-theme="dark"] .clinical-record
+{
+    border-color: rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(48,52,52,0.74), rgba(30,34,35,0.84));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Fuentes: títulos Candal, cuerpo Armata */
+.clinic-data-page section-heading h2,
+.clinical-record h3,
+.section-heading h2,
+.clinical-record dl dt
+{
+    font-family: var(--font-title);
+}
+
+.clinic-data-page .page-intro p,
+.clinical-record > p,
+.section-heading p
+{
+    font-family: var(--font-body);
+}
+
+
+/* Tab bar hover and active animation */
+.clinical-tab-bar label{
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.clinical-tab-bar label:hover{
+    color: var(--brand) !important;
+}
+
+/* Staggered entrance for clinical records */
+.clinical-record{
+    animation: record-in 0.35s ease-out both;
+}
+.clinical-record:nth-child(1){animation-delay: 0s;}
+.clinical-record:nth-child(2){animation-delay: 0.08s;}
+.clinical-record:nth-child(3){animation-delay: 0.16s;}
+@keyframes record-in{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Hover effect on clinical record */
+.clinical-record:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
