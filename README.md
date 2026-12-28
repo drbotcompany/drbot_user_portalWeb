@@ -17,6 +17,7 @@ Guía del proyecto para ejecutar y comprender el portal de pacientes y el servic
 - [Uso del portal](#uso-del-portal)
 - [Solución de problemas](#solución-de-problemas)
 - [Estructura del proyecto](#estructura-del-proyecto)
+- [Manual de desarrollador](#manual-de-desarrollador)
 - [Manual de usuario](#manual-de-usuario)
 
 ## Descripción del proyecto
@@ -186,6 +187,39 @@ El botón de inicio de sesión solo presenta una respuesta de demostración. Las
     ├── assets/
     └── docs/img-manual-usuario/
 ```
+
+## Manual de desarrollador
+
+El proyecto actual se encuentra en fase de prototipado, donde cuenta con una interfaz web estática y una API de predicciones desarrollada en Python. La interfaz permite seleccionar síntomas con el mejor modelo que hemos desarrollado y realizar peticiones a la API con cabeceras HTTP.
+
+La API actualmente permite ver su estado en el endpoint `/health`; devolver los síntomas y modelo que hemos entrenado en el endpoint `/schema`; y, por último, permite hacer predicciones con el endpoint `/predict`.
+
+### Ejecución local
+
+Para poder desplegar el servidor podemos emplear el archivo `requirements.txt` de la carpeta `drbot_server`, en la que se podrán instalar las dependencias del servidor e iniciar la API, mediante los comandos:
+
+```bash
+py -m pip install -r requirements.txt
+py -m uvicorn api:app --reload --port 8000
+```
+
+Dado el desarrollo actual en local del proyecto, se deberá servir la aplicación web desde un servidor web local, tal como expone la extensión Go Live de Visual Studio Code, en la que emplea el puerto `5500` para exponer las dos direcciones en local para hacer peticiones a la API:
+
+- `http://localhost:5500`
+- `http://127.0.0.1:5500`
+
+### Despliegue de la API e interfaz
+
+La API se tiene prevista lanzar con Render en su plan gratuito, donde se empleará la siguiente configuración:
+
+- Carpeta raíz: `drbot_server`
+- Instalación: `pip install -r requirements.txt`
+- Inicio: `uvicorn api:app --host 0.0.0.0 --port $PORT`
+- Archivos necesarios: `api.py`, `requirements.txt` y `drbot_modelo_SVM.joblib`
+
+Por su parte, la interfaz se tiene planeado desplegar como sitio estático en Firebase Hosting en su plan gratuito.
+
+Cabe destacar que en el archivo `preliminaryDiagnosis.js` dentro de la carpeta `drbot_user_portalWeb/js` se configurará la ruta que expondrá Render para poder hacer peticiones a la API, y por su parte en la API se añadirá a CORS el dominio HTTPS de la interfaz.
 
 # Manual de usuario
 ## 1. Propósito
