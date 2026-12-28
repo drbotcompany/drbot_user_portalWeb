@@ -9,6 +9,8 @@ Guía del proyecto para ejecutar y comprender el portal de pacientes y el servic
 - [Descripción del proyecto](#descripción-del-proyecto)
 - [Qué incluye el portal](#qué-incluye-el-portal)
 - [Cómo funciona la predicción](#cómo-funciona-la-predicción)
+- [Traducción de síntomas y predicciones](#traducción-de-síntomas-y-predicciones)
+- [Compatibilidad del modelo](#compatibilidad-del-modelo)
 - [Requisitos](#requisitos)
 - [Puesta en marcha local](#puesta-en-marcha-local)
 - [API de predicción](#api-de-predicción)
@@ -48,7 +50,18 @@ La confianza es una puntuación calculada por el modelo para sus clases. No demu
 
 ## Esquema extraído del modelo
 
-He extraído del artefacto `drbot_server/drbot_modelo_SVM.joblib` las **377 variables de entrada** y comprobado que contiene **484 enfermedades/clases**. El archivo [`docs/traducciones-sintomas-es.json`](docs/traducciones-sintomas-es.json) contiene únicamente los nombres internos de los síntomas como claves y un valor vacío para completar con su traducción española. La interfaz muestra la traducción si está rellenada; el valor inglés original sigue siendo el que se envía a la API.
+El artefacto `drbot_server/drbot_modelo_SVM.joblib` contiene **377 variables de entrada** y **484 enfermedades/clases**.
+
+## Traducción de síntomas y predicciones
+
+El portal carga los mapas de traducción desde `js/preliminaryDiagnosis.js`:
+
+- [`docs/traducciones_sintomas_es.json`](docs/traducciones_sintomas_es.json) relaciona cada identificador inglés de síntoma con la etiqueta española que se muestra en el formulario.
+- [`docs/traducciones_enfermedades_es.json`](docs/traducciones_enfermedades_es.json) relaciona cada nombre de enfermedad devuelto por la API con su etiqueta española. Se usa para mostrar la predicción principal y las alternativas.
+
+Las traducciones solo cambian el texto visible. Los síntomas seleccionados y las enfermedades que devuelve la API conservan sus identificadores originales en inglés. Si falta una traducción, el portal muestra el nombre original.
+
+## Compatibilidad del modelo
 
 Al inspeccionar el artefacto, scikit-learn indicó que fue serializado con la versión `1.6.1`, mientras que `requirements.txt` fija `1.9.1`. El modelo se pudo leer y extraer con el entorno actual, pero esa diferencia puede afectar su compatibilidad o los resultados al ejecutar inferencias. Para reproducibilidad, conviene validar el modelo con su versión de entrenamiento o volver a serializarlo con las versiones que el proyecto decida fijar.
 ## Requisitos
@@ -298,6 +311,7 @@ Según el sistema tengo un desorden alimenticio con un 60,6% de posibilidad, lue
 ## 10. Privacidad y uso responsable
 Esta versión del portal es un prototipo académico. No introduzcas datos personales, credenciales reales ni información clínica identificable. Las predicciones se generan con un modelo y datos sintéticos, y pueden ser incorrectas o incompletas.
 Si tienes síntomas o dudas sobre tu salud, consulta con un profesional sanitario.
+
 
 
 

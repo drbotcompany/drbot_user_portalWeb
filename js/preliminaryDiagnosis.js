@@ -1,7 +1,9 @@
 ﻿// URL de la API a la que vamos a hacer conexión para hacer predicciones
 const API_BASE = "http://localhost:8000";
-const TRANSLATIONS_URL = "../docs/traducciones-sintomas-es.json";
+const TRANSLATIONS_URL = "../docs/traducciones_sintomas_es.json";
+const DISEASE_TRANSLATIONS_URL = "../docs/traducciones_enfermedades_es.json";
 let symptomTranslations = {};
+let diseaseTranslations = {};
 
 // Variables con los elementos que vamos a actualizar
 const schemaStatus = document.querySelector("#schema-status");
@@ -43,19 +45,32 @@ function addSymptom(symptom) {
   symptomOptions.append(label);
 }
 
-// Carga las etiquetas en español; si el archivo no está disponible,
-// la interfaz conserva las etiquetas que proporciona la API.
+// Carga las traducciones de síntomas y enfermedades; si faltan, se muestran las etiquetas originales.
 async function loadTranslations() {
-  try {
-    const response = await fetch(TRANSLATIONS_URL);
-    if (!response.ok) return;
-    const translations = await response.json();
-    if (translations && typeof translations === "object" && !Array.isArray(translations)) {
-      symptomTranslations = translations;
+  // Lee un mapa JSON; si falla la petición o el contenido no es un objeto, devuelve un mapa vacío.
+  const loadMap = async (url) => {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) return {};
+      const translations = await response.json();
+      return translations && typeof translations === "object" && !Array.isArray(translations)
+        ? translations
+        : {};
+    } catch {
+      return {};
     }
-  } catch {
-    symptomTranslations = {};
-  }
+  };
+
+  [symptomTranslations, diseaseTranslations] = await Promise.all([
+    loadMap(TRANSLATIONS_URL),
+    loadMap(DISEASE_TRANSLATIONS_URL),
+  ]);
+}
+
+// Traduce el nombre de enfermedad de la API y conserva el original si no hay equivalencia.
+function translateDisease(name) {
+  const translation = diseaseTranslations[name];
+  return typeof translation === "string" && translation.trim() ? translation.trim() : name;
 }
 
 // Carga desde la API los síntomas y comprueba que el modelo esté disponible.
@@ -129,7 +144,7 @@ form?.addEventListener("submit", async (event) => {
     }
 
     // Muestra la enfermedad estimada y la confianza que devuelve la API.
-    predictedDisease.textContent = data.disease;
+    predictedDisease.textContent = translateDisease(data.disease);
     const confidence = Number(data.confidence);
     predictionConfidence.textContent = Number.isFinite(confidence)
       ? `Confianza estimada por el modelo: ${(confidence * 100).toFixed(1)}%`
@@ -142,7 +157,7 @@ form?.addEventListener("submit", async (event) => {
       if (prediction.disease === data.disease) continue;
       const item = document.createElement("li");
       item.textContent =
-        `${prediction.disease} · ${(Number(prediction.confidence) * 100).toFixed(1)}%`;
+        `${translateDisease(prediction.disease)} · ${(Number(prediction.confidence) * 100).toFixed(1)}%`;
       alternativePredictions.append(item);
     }
 
@@ -163,5 +178,6 @@ form?.addEventListener("submit", async (event) => {
 
 // Carga la lista de síntomas al iniciar la página.
 loadSchema();
+
 
 
