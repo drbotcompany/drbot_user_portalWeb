@@ -316,6 +316,6 @@
     transition: color 0.2s ease, transform 0.2s ease;
 }
 .contact-card a:hover{
-    color: var(--brand);
-    transform: translateX(2px);
+    filter: brightness(1.04);
+    color: #fff;
 }
