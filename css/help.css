@@ -290,3 +290,31 @@
 {
     font-family: var(--font-body);
 }
+
+
+/* FAQ item animation when open */
+.faq-item[open] summary{
+    animation: fade-in-up 0.3s ease-out;
+}
+@keyframes fade-in-up{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Contact card entrance */
+.contact-card{
+    animation: card-in 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes card-in{
+    from{opacity:0;transform:translateY(20px) scale(0.95);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* Hover on contact links */
+.contact-card a{
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.contact-card a:hover{
+    color: var(--brand);
+    transform: translateX(2px);
+}

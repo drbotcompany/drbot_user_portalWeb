@@ -353,3 +353,30 @@
 {
     font-family: var(--font-body);
 }
+
+
+/* Tab bar hover and active animation */
+.clinical-tab-bar label{
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.clinical-tab-bar label:hover{
+    color: var(--brand) !important;
+}
+
+/* Staggered entrance for clinical records */
+.clinical-record{
+    animation: record-in 0.35s ease-out both;
+}
+.clinical-record:nth-child(1){animation-delay: 0s;}
+.clinical-record:nth-child(2){animation-delay: 0.08s;}
+.clinical-record:nth-child(3){animation-delay: 0.16s;}
+@keyframes record-in{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Hover effect on clinical record */
+.clinical-record:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}

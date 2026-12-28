@@ -486,3 +486,37 @@
 {
     font-family: var(--font-body);
 }
+
+
+/* Health card hover with tilt and lift */
+.home-page .health-card{
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+}
+.home-page .health-card:hover{
+    transform: translateY(-4px) perspective(500px) rotateX(2deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Page heading entrance */
+.home-page .page-heading{
+    animation: header-in 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes header-in{
+    from{opacity:0;transform:translateY(-20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Page footer subtle pulse */
+.home-page .page-footer{
+    animation: footer-in 0.5s ease-out both;
+}
+@keyframes footer-in{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Drbot card specific hover */
+.home-page .drbot:hover{
+    border-color: color-mix(in srgb, var(--brand) 30%, var(--ui-border));
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
